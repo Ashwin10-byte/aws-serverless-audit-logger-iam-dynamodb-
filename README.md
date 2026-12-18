@@ -70,3 +70,14 @@ Test Payload: Ran a synchronous test event in the Lambda console:
 }
 Execution Result: Confirmed Status: Succeeded with HTTP 200 and {"status": "recorded", "eventId": "test-001", "source": "lab.project3", "table": "proj3-audit-events"}
 Storage & Logs: Verified item test-001 in proj3-audit-events (us-east-2) and confirmed the log stream under /aws/lambda/proj3-event-processor in CloudWatch Logs.
+
+Cleanup / Teardown
+To remove all lab resources after testing:
+
+Delete Lambda function proj3-event-processor in us-east-2.
+
+Delete CloudWatch log group /aws/lambda/proj3-event-processor in us-east-2.
+
+Delete DynamoDB table proj3-audit-events in us-east-2.
+
+Delete IAM role proj3-lambda-role (and its inline policy proj3-lambda-least-privilege).
